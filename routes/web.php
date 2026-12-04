@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\ModuleController;
+use App\Http\Controllers\EnrollmentController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 // Route::get('/students', [StudentController::class, 'index'])->name('students.index');
@@ -28,3 +29,9 @@ Route::resource('teachers', TeacherController::class);
 Route::get('/modules', [ModuleController::class, 'index'])->name('homeModule');
 Route::get('/modules/{module}/delete', [ModuleController::class, 'delete'])->name('modules.delete');
 Route::resource('modules', ModuleController::class);
+
+Route::get('/students/{student}/enrollments/edit', [EnrollmentController::class, 'edit'])
+    ->name('students.enrollments.edit');
+
+Route::put('/students/{student}/enrollments', [EnrollmentController::class, 'update'])
+    ->name('students.enrollments.update');

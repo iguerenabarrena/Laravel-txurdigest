@@ -9,4 +9,9 @@ class Student extends Model
 {
     use HasFactory;
     protected $fillable = ['name', 'email', 'birth_date' , 'city'];
+
+    public function modules()
+    {
+        return $this->belongsToMany(Module::class)->withPivot('grade');
+    }
 }

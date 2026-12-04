@@ -12,7 +12,8 @@
         @forelse ($students as $student)
             <li>
                 <a href="{{ route('students.show', $student) }}">{{ $student->name }}</a>
-                · {{ $student->city }}
+                · {{ $student->city }} . 
+                <a href="{{ route('students.enrollments.edit', $student) }}">Matrikulak editatu</a>
             </li>
         @empty
             <li>Ez dago erregistrorik.</li>

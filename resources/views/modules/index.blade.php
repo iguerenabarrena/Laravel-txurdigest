@@ -6,14 +6,14 @@
     @if (session('status'))
         <p class="status">{{ session('status') }}</p>
     @endif
-    <h1>Irakasleen zerrenda</h1>
-    <a href="{{ route('modules.create') }}">Irakasle berria</a>
+    <h1>Moduluen zerrenda</h1>
+    <a href="{{ route('modules.create') }}">Modulu berria</a>
     <ul>
         @forelse ($modules as $module)
             <li>
                 <a href="{{ route('modules.show', $module) }}">{{ $module->name }}</a>
                 . Irakaslea: {{ $module->teacher->name }}
-                
+    
             </li>
         @empty
             <li>Ez dago erregistrorik.</li>

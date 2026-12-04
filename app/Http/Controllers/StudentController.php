@@ -20,6 +20,7 @@ class StudentController extends Controller
         $students = Student::orderBy('name')->get();
         $students = Student::orderBy('name')->paginate(10);
 
+        //dd($students);
         return view('students.index', compact('students'));
     }
 

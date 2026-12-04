@@ -13,5 +13,10 @@ class Module extends Model
     {
         return $this->belongsTo(Teacher::class);
     }
+
+    public function students()
+    {
+        return $this->belongsToMany(Student::class)->withPivot('grade');
+    }
     
 }

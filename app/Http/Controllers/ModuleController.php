@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Module;
 use App\Models\Teacher;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ModuleController extends Controller
 {
@@ -14,7 +15,7 @@ class ModuleController extends Controller
     public function index()
     {
         //
-        $modules = Module::orderBy('name')->get();
+        $modules = Module::with('teacher')->orderBy('name')->get();
         $modules = Module::orderBy('name')->paginate(10);
 
         return view('modules.index', compact('modules'));
@@ -35,7 +36,19 @@ class ModuleController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+         $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'code' =>[
+                'required', 
+                'string', 
+                'max:20', 
+                'unique:modules,code'],
+            'teacher_id' => ['required','exists:teachers,id'],
+        ]);
+
+        Module::create($validated);
+        return redirect()->route('modules.index')->with('status', 'Modulua gorde da.');
     }
 
     /**
@@ -65,6 +78,25 @@ class ModuleController extends Controller
     public function update(Request $request, Module $module)
     {
         //
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'code' =>[
+                'required', 
+                'string', 
+                'max:20', 
+                Rule::unique('modules', 'code')->ignore($module),],
+            'teacher_id' => ['required','exists:teachers,id'],
+        ]);
+
+        $module->update($validated);
+
+        return to_route('modules.show', $module)->with('status', 'Modulua gorde da.');
+
+    }
+
+    public function delete(Module $module)
+    {
+        return view('modules.delete', compact('module'));
     }
 
     /**
@@ -73,5 +105,8 @@ class ModuleController extends Controller
     public function destroy(Module $module)
     {
         //
+        $module->delete();
+
+        return to_route('modules.index')->with('status', 'Modulua ezabatu da.');
     }
 }

@@ -13,10 +13,18 @@
     @enderror
 </div>
 <div>
-    <label for="teachers">Irakasleak</label>
-    <select name="teachers" id="teachers" >
+    <label for="teacher_id">Irakasleak</label>
+    <select name="teacher_id" id="teacher_id" >
+        <option value="">--Aukeratu irakasle bat--</option>
         @foreach ($teachers as $teacher )
-            <option selected="{{ old('teacher_id', $module->teacher_id ?? '') }}" value={{ $module->teacher_id }}>{{$teacher->name}}</option>
+            <option 
+                value="{{ $teacher->id }}"
+                @selected(old('teacher_id', $module->teacher_id ?? '') == $teacher->id) >
+                {{$teacher->name}}
+            </option>
         @endforeach
     </select>
+    @error('teacher_id')
+        <p class="error" role="alert">{{ $message }}</p>
+    @enderror
 </div>
