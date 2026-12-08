@@ -35,3 +35,9 @@ Route::get('/students/{student}/enrollments/edit', [EnrollmentController::class,
 
 Route::put('/students/{student}/enrollments', [EnrollmentController::class, 'update'])
     ->name('students.enrollments.update');
+
+Route::get('/students/{student}/enrollments/notes', [EnrollmentController::class, 'showNotes'])
+    ->name('students.enrollments.notes');
+
+Route::put('/students/{student}/enrollments/notes', [EnrollmentController::class, 'updateNotes'])
+    ->name('students.enrollments.notes.update');

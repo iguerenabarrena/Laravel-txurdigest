@@ -19,7 +19,9 @@
             <li>Ikaslea ez dago inongo modulutan matrikulatuta.</li>
         @endforelse
     </ul>
+    <a href="{{ route('students.enrollments.notes', $student) }}">Ikusi notak</a>
      <a href="{{ route('students.edit', $student) }}">Editatu</a>&nbsp;|&nbsp;
     <a href="{{ route('students.delete', $student) }}">Ezabatu</a>&nbsp;|&nbsp; 
     <a href="{{ route('students.index') }}">Itzuli zerrendara</a>
+    
 @endsection
